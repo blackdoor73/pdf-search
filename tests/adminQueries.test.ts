@@ -5,11 +5,24 @@ import {
   clampDays,
   clampPage,
   clampPageSize,
+  ingestionLooksStalled,
   toCsv,
   type DocumentFilters,
 } from "../src/lib/admin/queryHelpers.ts";
 
 const base: DocumentFilters = { page: 1, pageSize: 25 };
+
+test("ingestionLooksStalled: quiet hours on a small site are normal", () => {
+  // The false alarm this replaced: 145 silent minutes at ~30 sessions a week.
+  assert.equal(ingestionLooksStalled(145, 30), false);
+  assert.equal(ingestionLooksStalled(48 * 60, 30), true);
+});
+
+test("ingestionLooksStalled: a busy site is flagged quickly, never under 30 min", () => {
+  assert.equal(ingestionLooksStalled(45, 5000), true);
+  assert.equal(ingestionLooksStalled(29, 1_000_000), false);
+  assert.equal(ingestionLooksStalled(10_000, 0), false);
+});
 
 test("clampDays: bounds and fallback", () => {
   assert.equal(clampDays(null), 30);

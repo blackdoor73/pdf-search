@@ -11,6 +11,7 @@ import { getSql } from "@/lib/db";
 import {
   buildDocumentsQuery,
   buildFeedbackQuery,
+  ingestionLooksStalled,
   toCsv,
   type DocumentFilters,
   type FeedbackFilters,
@@ -724,7 +725,6 @@ export async function getAlerts(): Promise<Alert[]> {
       percentile_cont(0.95) WITHIN GROUP (ORDER BY (props->>'durationMs')::float)
         FILTER (WHERE event = 'search' AND ts > now() - interval '8 days'
                 AND ts <= now() - interval '24 hours') AS p95_baseline,
-      count(*) FILTER (WHERE ts > now() - interval '24 hours') AS events_24h,
       max(ts) AS last_event_at,
       pg_database_size(current_database()) AS db_bytes
     FROM events
@@ -771,12 +771,23 @@ export async function getAlerts(): Promise<Alert[]> {
   }
 
   const lastEventAt = r?.last_event_at ? new Date(String(r.last_event_at)).getTime() : 0;
-  if (num(r?.events_24h) > 20 && lastEventAt && Date.now() - lastEventAt > 30 * 60_000) {
-    alerts.push({
-      severity: "warning",
-      title: "Telemetry ingestion stalled",
-      detail: `No events received for ${Math.round((Date.now() - lastEventAt) / 60_000)} minutes despite recent traffic.`,
-    });
+  if (lastEventAt) {
+    // Measured back from the last event, not from now, so a long outage does
+    // not erode its own baseline and clear the alert.
+    const [s] = (await sql`
+      SELECT count(DISTINCT session_id) AS sessions
+      FROM events
+      WHERE ts > (SELECT max(ts) FROM events) - interval '7 days'
+    `) as Row[];
+    const silentMinutes = Math.round((Date.now() - lastEventAt) / 60_000);
+    const weeklySessions = num(s?.sessions);
+    if (ingestionLooksStalled(silentMinutes, weeklySessions)) {
+      alerts.push({
+        severity: "warning",
+        title: "Telemetry ingestion stalled",
+        detail: `No events received for ${silentMinutes} minutes, unusually long for a site with ${weeklySessions} sessions a week.`,
+      });
+    }
   }
 
   const dbBytes = num(r?.db_bytes);

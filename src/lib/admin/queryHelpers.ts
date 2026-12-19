@@ -9,6 +9,26 @@
 // `node --test` and will not infer it.
 import { FEEDBACK_CATEGORIES } from "../feedback/schema.ts";
 
+/** Sessions that should have arrived during a silence before it is suspicious.
+ *  If arrivals are random, missing six in a row happens about 1 time in 400. */
+const STALL_MISSED_SESSIONS = 6;
+const STALL_MIN_MINUTES = 30;
+
+/**
+ * Is this silence longer than the site's own traffic explains?
+ *
+ * A flat 30-minute rule fired constantly at ~30 sessions a week, where hours
+ * between visits are normal, and an alert that is always on gets ignored.
+ */
+export function ingestionLooksStalled(
+  silentMinutes: number,
+  weeklySessions: number
+): boolean {
+  if (silentMinutes < STALL_MIN_MINUTES) return false;
+  const sessionsPerMinute = weeklySessions / (7 * 24 * 60);
+  return silentMinutes * sessionsPerMinute >= STALL_MISSED_SESSIONS;
+}
+
 export function clampDays(raw: string | null, fallback = 30): number {
   // Number(null) is 0, which would silently clamp a missing param to 1 day —
   // treat absent/empty as "use the fallback".
