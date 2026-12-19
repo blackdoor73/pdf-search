@@ -83,7 +83,7 @@ export default function BulkPdfSearchPage() {
         {
           question: "How many PDFs can I search at once?",
           answer:
-            "PDFSearch supports up to 200 PDF files per session. Each file can be up to 50 MB.",
+            "PDFSearch supports up to 200 PDF files per session. Each file can be up to 100 MB.",
         },
         {
           question: "How fast is bulk PDF search?",

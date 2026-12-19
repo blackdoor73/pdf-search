@@ -168,7 +168,8 @@ export function useSearchEngine() {
 
   const addFiles = useCallback(
     async (
-      fileList: FileList | File[]
+      fileList: FileList | File[],
+      { isSample = false }: { isSample?: boolean } = {}
     ): Promise<{ added: number; skipped: string[]; warnings: string[] }> => {
       const incoming = Array.from(fileList);
       const skipped: string[] = [];
@@ -261,12 +262,16 @@ export function useSearchEngine() {
         setFiles((prev) => [...prev, ...toAdd]);
         setTotalSizeBytes((prev) => prev + addedSize);
 
-        // Aggregate telemetry (counts/sizes) — kept for existing dashboards
-        track("pdf_upload", { count: toAdd.length, totalBytes: addedSize });
+        if (isSample) {
+          track("sample_loaded");
+        } else {
+          // Aggregate telemetry (counts/sizes) — kept for existing dashboards
+          track("pdf_upload", { count: toAdd.length, totalBytes: addedSize });
 
-        // Per-document metadata telemetry (filename, doc info, hash — never
-        // file content). Runs in the background so it can't block the UI.
-        reportFileMeta(toAdd, reportedMetaIds.current);
+          // Per-document metadata telemetry (filename, doc info, hash — never
+          // file content). Runs in the background so it can't block the UI.
+          reportFileMeta(toAdd, reportedMetaIds.current);
+        }
 
         // Kick off background text-layer extraction so the first search is
         // faster — text-layer files become instant cache hits, scanned files

@@ -98,7 +98,7 @@ export default function FreePdfSearchEnginePage() {
         {
           question: "Does the free PDF search engine support large files?",
           answer:
-            "Yes. PDFSearch supports PDF files up to 50 MB each, with up to 200 files per session.",
+            "Yes. PDFSearch supports PDF files up to 100 MB each, with up to 200 files per session.",
         },
         {
           question: "Can I search PDFs from the internet with this search engine?",

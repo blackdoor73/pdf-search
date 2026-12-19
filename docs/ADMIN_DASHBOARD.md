@@ -97,6 +97,7 @@ at ingestion.
 | `page_view` | path | Analytics.tsx (route changes) |
 | `pdf_upload` | count, totalBytes | useSearchEngine.addFiles |
 | `pdf_url_added` | count | useSearchEngine.addUrls |
+| `sample_loaded` | — | useSearchEngine.addFiles (demo PDF; not counted in `pdf_upload`) |
 | `pdf_load_error` | code | validation failures |
 | `search` | q*, qLen, matches, files, pages, durationMs | useSearchEngine.search |
 | `search_error` | message | search failures |

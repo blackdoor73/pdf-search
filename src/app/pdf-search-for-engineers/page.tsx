@@ -60,7 +60,7 @@ export default function PdfSearchForEngineersPage() {
       howToSteps={[
         {
           title: "Load the datasheets and specs",
-          desc: "Drag your datasheets, standards, and design docs onto the upload zone \u2014 up to 200 files, each up to 50 MB.",
+          desc: "Drag your datasheets, standards, and design docs onto the upload zone \u2014 up to 200 files, each up to 100 MB.",
         },
         {
           title: "Search the identifier",

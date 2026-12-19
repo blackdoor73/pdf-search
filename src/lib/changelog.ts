@@ -16,6 +16,17 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    title: "A sample PDF that works, and more reliable short pages",
+    tag: "fixed",
+    items: [
+      "“Try with a sample PDF” now loads a short sample lease with a search ready to run. The old sample returned no results.",
+      "Pages with very little text keep their original text when OCR also reads them, so words on them are no longer missed.",
+      "The Search button no longer slides off the edge of the screen on phones.",
+      "File size limits now read the same everywhere: up to 100 MB per uploaded PDF, or 50 MB when added by URL.",
+    ],
+  },
+  {
     date: "2026-07-23",
     title: "Persona pages, guides, and in-app feedback",
     tag: "new",

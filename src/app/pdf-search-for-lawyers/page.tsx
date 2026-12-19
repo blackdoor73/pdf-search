@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const pageFaqSchema = faqSchema([
     { question: "Is it safe to search privileged documents?", answer: "Yes. PDFSearch parses files entirely inside your browser \u2014 they are never uploaded to any server. Privileged and confidential material stays on your device, so there\u2019s no vendor to trust with it." },
-    { question: "Can it handle a 500-page document?", answer: "Yes. Long filings, discovery productions, and transcripts search in seconds because the work happens locally. Each file can be up to 50 MB." },
+    { question: "Can it handle a 500-page document?", answer: "Yes. Long filings, discovery productions, and transcripts search in seconds because the work happens locally. Each file can be up to 100 MB." },
     { question: "Can I match a defined term exactly?", answer: "Yes. Case-sensitive and whole-word search let you match a defined term like \u201cConfidential Information\u201d precisely without catching unrelated lowercase uses." },
     { question: "Do I need a vendor agreement or DPA?", answer: "No. Because nothing is uploaded or processed on a server, there is no data-processing arrangement to sign \u2014 the tool never receives your files." },
     { question: "Can I search scanned exhibits?", answer: "Yes. A raw scan has no searchable text, so PDFSearch reads it with OCR in your browser \u2014 the exhibit is never uploaded. Matches found by OCR are badged with a confidence figure; verify anything you intend to rely on against the page itself." },
@@ -82,7 +82,7 @@ export default function PdfSearchForLawyersPage() {
         },
         {
           question: "Can it handle a 500-page document?",
-          answer: "Yes. Long filings, discovery productions, and transcripts search in seconds because the work happens locally. Each file can be up to 50 MB.",
+          answer: "Yes. Long filings, discovery productions, and transcripts search in seconds because the work happens locally. Each file can be up to 100 MB.",
         },
         {
           question: "Can I match a defined term exactly?",

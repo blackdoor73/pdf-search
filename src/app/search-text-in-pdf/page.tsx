@@ -76,7 +76,7 @@ export default function SearchTextInPdfPage() {
         },
         {
           title: "Load your PDF",
-          desc: "Upload a PDF from your device or paste a direct PDF URL. PDFSearch accepts any standard PDF file up to 50 MB.",
+          desc: "Upload a PDF from your device or paste a direct PDF URL. PDFSearch accepts any standard PDF up to 100 MB, or 50 MB when added by URL.",
         },
         {
           title: "Type your text query",
