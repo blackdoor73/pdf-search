@@ -18,7 +18,7 @@ const pageFaqSchema = faqSchema([
     { question: "Can I search across multiple filings at once?", answer: "Yes. Load up to 200 documents \u2014 10-Ks, 10-Qs, prospectuses, earnings releases \u2014 and run one query across all of them, with results grouped by filing." },
     { question: "Can I match an exact figure or defined term?", answer: "Yes. Whole-word and case-sensitive search let you match a specific line item or a defined term like \u201cAdjusted EBITDA\u201d precisely, without partial or unrelated matches." },
     { question: "Are deal documents kept confidential?", answer: "Yes. Documents are parsed inside your browser and never uploaded, so confidential deal materials and drafts stay entirely on your device." },
-    { question: "How large a document can it handle?", answer: "Each PDF can be up to 50 MB \u2014 comfortably larger than a typical 300-page annual report \u2014 and long filings search in seconds." },
+    { question: "How large a document can it handle?", answer: "Each PDF can be up to 100 MB \u2014 comfortably larger than a typical 300-page annual report \u2014 and long filings search in seconds." },
     { question: "Can I search scanned filings?", answer: "Yes. Most modern filings are native-text and search instantly. An older scanned filing with no text layer is read with OCR in your browser — nothing is uploaded. OCR matches are badged, since recognition can garble a figure on a poor scan." },
 ]);
 
@@ -90,7 +90,7 @@ export default function PdfSearchForFinancePage() {
         },
         {
           question: "How large a document can it handle?",
-          answer: "Each PDF can be up to 50 MB \u2014 comfortably larger than a typical 300-page annual report \u2014 and long filings search in seconds.",
+          answer: "Each PDF can be up to 100 MB \u2014 comfortably larger than a typical 300-page annual report \u2014 and long filings search in seconds.",
         },
         {
           question: "Can I search scanned filings?",

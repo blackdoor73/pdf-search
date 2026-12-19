@@ -25,6 +25,9 @@ export const EVENT_NAMES = [
   "page_view",
   "pdf_upload",
   "pdf_url_added",
+  /** The built-in demo PDF was loaded. Kept apart from pdf_upload so demo
+   *  clicks do not inflate the count of PDFs people actually bring. */
+  "sample_loaded",
   "pdf_load_error",
   /** File exceeded the device's comfortable size but was loaded anyway. */
   "pdf_oversize_warning",

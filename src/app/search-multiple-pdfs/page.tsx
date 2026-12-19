@@ -43,7 +43,7 @@ const faqSchema = {
       name: "Is there a free tool to search multiple PDFs?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "PDFSearch is a free online tool that lets you search across multiple PDFs simultaneously. No signup, no software install, and no upload limits beyond 200 PDFs and 50 MB per file.",
+        text: "PDFSearch is a free online tool that lets you search across multiple PDFs simultaneously. No signup, no software install, and no upload limits beyond 200 PDFs and 100 MB per file.",
       },
     },
     {
@@ -91,7 +91,7 @@ export default function SearchMultiplePdfsPage() {
         {
           question: "How many PDFs can I search at once?",
           answer:
-            "You can load up to 200 PDF files per session. Each file can be up to 50 MB. There is no limit on the number of pages per file.",
+            "You can load up to 200 PDF files per session. Each file can be up to 100 MB. There is no limit on the number of pages per file.",
         },
         {
           question: "Is there a free tool to search multiple PDF files?",

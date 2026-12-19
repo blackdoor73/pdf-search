@@ -40,7 +40,7 @@ export const homepageFaqSchema = {
       name: "What is the maximum PDF file size?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Each PDF file can be up to 50 MB. You can load up to 200 PDFs per session. Large files are processed page by page to stay within browser memory limits.",
+        text: "Each PDF you upload can be up to 100 MB, or 50 MB when added by URL. You can load up to 200 PDFs per session, with uploads totalling up to 500 MB. Very large files can be slow on phones and older computers, because everything runs in your browser.",
       },
     },
     {

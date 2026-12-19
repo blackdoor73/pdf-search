@@ -60,7 +60,7 @@ export default function SearchTechnicalManualsPage() {
       howToSteps={[
         {
           title: "Load the manuals",
-          desc: "Drag the product manuals and service documentation onto the upload zone \u2014 one or several at once, each up to 50 MB.",
+          desc: "Drag the product manuals and service documentation onto the upload zone \u2014 one or several at once, each up to 100 MB.",
         },
         {
           title: "Search the code or term",

@@ -240,7 +240,7 @@ export const publicPages: PublicPage[] = [
     title: "Changelog",
     shortDescription: "What's new in PDFSearch — recent updates and fixes.",
     group: "product",
-    lastModified: "2026-09-11",
+    lastModified: "2026-12-20",
     changeFrequency: "weekly",
     priority: 0.5,
   },

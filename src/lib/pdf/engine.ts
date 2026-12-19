@@ -30,6 +30,7 @@ import {
 import { readDeviceCapability } from "@/lib/upload/limits";
 import type { CachedDoc } from "./textCache";
 import { estimateDocBytes } from "./textCache";
+import { mergeOcrLines } from "./ocrMerge";
 import {
   resolveOcrLang,
   buildSearchPattern,
@@ -576,7 +577,7 @@ export async function searchAllPdfs(
           for (const page of pages) {
             const lines = outcome.pageLines.get(page.pageNum);
             if (lines && lines.length > 0) {
-              page.lines = lines;
+              page.lines = mergeOcrLines(page.lines, lines);
               page.fromOcr = true;
             }
           }

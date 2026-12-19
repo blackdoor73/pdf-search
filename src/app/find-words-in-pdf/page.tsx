@@ -68,7 +68,7 @@ export default function FindWordsInPdfPage() {
         },
         {
           title: "Upload your PDF file",
-          desc: "Drag and drop a PDF onto the upload zone or click to select a file. Files up to 50 MB are supported.",
+          desc: "Drag and drop a PDF onto the upload zone or click to select a file. Files up to 100 MB are supported.",
         },
         {
           title: "Enter the word to find",

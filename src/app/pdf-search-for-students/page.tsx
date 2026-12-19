@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const pageFaqSchema = faqSchema([
-    { question: "Is PDF search really free for students?", answer: "Yes \u2014 completely free, with no account, no student-email verification, and no page or file limits beyond 200 files and 50 MB each. There\u2019s nothing to upgrade." },
+    { question: "Is PDF search really free for students?", answer: "Yes \u2014 completely free, with no account, no student-email verification, and no page or file limits beyond 200 files and 100 MB each. There\u2019s nothing to upgrade." },
     { question: "Can I search my whole textbook at once?", answer: "Yes. A single textbook PDF searches in seconds, and you can load multiple textbooks and all your lecture slides together and search across all of them at once." },
     { question: "Will my notes and readings stay private?", answer: "Yes. Parsing happens inside your browser tab \u2014 your files are never uploaded to a server, so confidential course materials stay on your device." },
     { question: "Can I search scanned lecture handouts?", answer: "Yes. A photographed or scanned handout has no text layer, so PDFSearch reads it with OCR right in your browser — no upload, no preparation. Recognition is good on clean print and weaker on faint photos, and OCR needs a desktop browser." },
@@ -78,7 +78,7 @@ export default function PdfSearchForStudentsPage() {
       faqItems={[
         {
           question: "Is PDF search really free for students?",
-          answer: "Yes \u2014 completely free, with no account, no student-email verification, and no page or file limits beyond 200 files and 50 MB each. There\u2019s nothing to upgrade.",
+          answer: "Yes \u2014 completely free, with no account, no student-email verification, and no page or file limits beyond 200 files and 100 MB each. There\u2019s nothing to upgrade.",
         },
         {
           question: "Can I search my whole textbook at once?",

@@ -14,6 +14,8 @@ interface SearchBarProps {
   options: SearchOptions;
   onOptionsChange: (opts: SearchOptions) => void;
   recentSearches?: SearchHistoryEntry[];
+  /** Fills the box without running the search. Pass a new object to refill. */
+  prefill?: { query: string } | null;
 }
 
 export function SearchBar({
@@ -24,6 +26,7 @@ export function SearchBar({
   options,
   onOptionsChange,
   recentSearches = [],
+  prefill,
 }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [showOptions, setShowOptions] = useState(false);
@@ -32,6 +35,14 @@ export function SearchBar({
   const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const comboRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!prefill) return;
+    setQuery(prefill.query);
+    // The box is often below the fold. Centre it: at the bottom edge the
+    // floating Feedback button covers the Search button.
+    comboRef.current?.scrollIntoView({ block: "center" });
+  }, [prefill]);
 
   const filteredHistory = recentSearches
     .filter((s) => !query || s.query.toLowerCase().includes(query.toLowerCase()))
@@ -161,7 +172,7 @@ export function SearchBar({
             }
             disabled={!canSearch && !isSearching}
             className={cn(
-              "flex-1 bg-transparent py-4 pr-3 font-mono text-base text-[var(--text)] outline-none",
+              "flex-1 min-w-0 bg-transparent py-4 pr-3 font-mono text-base text-[var(--text)] outline-none",
               "placeholder:text-[var(--text-3)]",
               (!canSearch && !isSearching) && "cursor-not-allowed"
             )}

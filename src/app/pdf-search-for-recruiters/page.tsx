@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const pageFaqSchema = faqSchema([
-    { question: "How many r\u00e9sum\u00e9s can I search at once?", answer: "Up to 200 PDF files per session, each up to 50 MB \u2014 enough to screen the applicant batch for a typical req in one pass." },
+    { question: "How many r\u00e9sum\u00e9s can I search at once?", answer: "Up to 200 PDF files per session, each up to 100 MB \u2014 enough to screen the applicant batch for a typical req in one pass." },
     { question: "Can I match a specific skill exactly?", answer: "Yes. Whole-word and case-sensitive search let you match a precise skill or tool \u2014 so \u201cGo\u201d or \u201cReact\u201d matches the skill, not an unrelated word." },
     { question: "Is candidate data kept private?", answer: "Yes. R\u00e9sum\u00e9s are parsed inside your browser and never uploaded to a server, so candidate personal data stays on your device and under your control." },
     { question: "Can I export a shortlist?", answer: "Yes. Export all matches to CSV with the candidate\u2019s file name and the matching line, giving you a keyword-screened shortlist to review or share." },
@@ -78,7 +78,7 @@ export default function PdfSearchForRecruitersPage() {
       faqItems={[
         {
           question: "How many r\u00e9sum\u00e9s can I search at once?",
-          answer: "Up to 200 PDF files per session, each up to 50 MB \u2014 enough to screen the applicant batch for a typical req in one pass.",
+          answer: "Up to 200 PDF files per session, each up to 100 MB \u2014 enough to screen the applicant batch for a typical req in one pass.",
         },
         {
           question: "Can I match a specific skill exactly?",
